@@ -58,7 +58,7 @@ class MetadataParser(HTMLParser):
             return
         if tag == "body":
             self.head_finished = True
-        attrs = {key: value or "" for key, value in attributes}
+        attrs = {key: value or "" for key, value in reversed(attributes)}
         if tag == "meta":
             name = attrs.get("name", "").strip().lower()
             content = attrs.get("content", "")
