@@ -66,6 +66,10 @@ class ReleaseCheckTests(unittest.TestCase):
         self.guide_pair(after=head, body='<link rel="canonical" href="/ignored/">')
         self.assertEqual(self.findings(), ())
 
+    def test_uses_first_duplicate_html_attribute(self):
+        self.guide_pair(after=VALID_HEAD + '<meta name="robots" content="noindex" content="index">')
+        self.assertEqual([item.code for item in self.findings()], ["NOINDEX_ADDED"])
+
     def test_removed_indexable_page_and_ignored_drafts(self):
         noindex = TITLE + '<meta name="robots" content="noindex, follow">'
         self.guide_pair()
